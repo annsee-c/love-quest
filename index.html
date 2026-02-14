@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Quest</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: pink;
+    overflow: hidden;
+}
+
+.page {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 🌸 START PAGE */
+#startPage {
+    background: pink;
+}
+
+.hearts {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    grid-template-rows: repeat(auto-fill, minmax(80px, 1fr));
+    place-items: center;
+    pointer-events: none;
+    opacity: 0.25;
+    z-index: 1;
+}
+
+.hearts span {
+    font-size: 32px;
+}
+
+h1 {
+    font-size: 32px;
+    z-index: 2;
+}
+
+.start-btn {
+    margin-top: 3cm;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 2;
+    text-decoration: underline;
+}
+
+/* 🌍 MAP PAGE */
+#mapPage {
+    background: #fff;
+}
+
+.map-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+.map-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.marker {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    font-size: 22px;
+    cursor: pointer;
+    user-select: none;
+    z-index: 10;
+}
+
+.marker:hover {
+    transform: translate(-50%, -100%) scale(1.3);
+}
+
+
+/* ⭐ RUNNING MARKER */
+.running {
+    transition: all 0.5s ease;
+}
+
+/* ❓ QUESTION / ❤️ ANSWER */
+.content-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 600px;
+    text-align: center;
+}
+
+.next-btn {
+    margin-top: 20px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* ❤️ HEARTS BACKGROUND FOR QUESTION & ANSWER */
+#questionPage .content-box,
+#answerPage .content-box {
+    position: relative;
+    z-index: 2;
+}
+
+#questionPage .hearts,
+#answerPage .hearts {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.25;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 START PAGE -->
+<div id="startPage" class="page active">
+    <div class="hearts">
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>     
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>     
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span> 
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>     
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span> 
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>     
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+                                                           
+</div>
+    <h1>💌 Love Quest 💌</h1>
+    <div class="start-btn" onclick="goTo('mapPage')">Press to start</div>
+</div>
+
+<!-- 🌍 MAP PAGE -->
+<div id="mapPage" class="page">
+    <div class="map-container">
+        <!-- 🔴 map.jpg -->
+        <img src="map.jpg" alt="World Map">
+
+        <!-- 📍 IZMiR -->
+        <div class="marker" data-x="0.536" data-y="0.554" onclick="openQA(0)">📍</div>
+
+        <!-- 📍 ÇEŞME -->
+        <div class="marker" data-x="0.533" data-y="0.557" onclick="openQA(1)">📍</div>
+
+        <!-- 📍 BATUMI -->
+        <div class="marker" data-x="0.572" data-y="0.532" onclick="openQA(2)">📍</div>
+
+        <!-- 📍 SOCHI -->
+        <div class="marker" data-x="0.564" data-y="0.506" onclick="openQA(3)">📍</div>
+
+        <!-- 📍 KRASNODAR -->
+        <div class="marker" data-x="0.568" data-y="0.498" onclick="openQA(4)">📍</div>
+
+        <!-- 📍 ARKHYZ -->
+        <div class="marker" data-x="0.572" data-y="0.503" onclick="openQA(5)">📍</div>
+
+        <!-- 📍 MOSCOW -->
+        <div class="marker" data-x="0.568" data-y="0.402" onclick="openQA(6)">📍</div>
+
+        <!-- 📍 ANKARA -->
+        <div class="marker" data-x="0.552" data-y="0.538" onclick="openQA(7)">📍</div>
+
+        <!-- 📍 NEW YORK -->
+        <div class="marker" data-x="0.273" data-y="0.58" onclick="openQA(8)">📍</div>
+
+        <!-- 📍 Tashkent -->
+        <div class="marker" data-x="0.635" data-y="0.545" onclick="openQA(9)">📍</div>
+        
+        <!-- 📍 ISTANBUL AIRPORT -->
+        <div class="marker" data-x="0.540" data-y="0.531" onclick="openQA(10)">📍</div>
+
+        <!-- 📍 FUTURE RUNNING MARKER -->
+        <div id="futureMarker" class="marker running" style="top:30%; left:30%;">📍</div>
+    </div>
+</div>
+
+<!-- ❓ QUESTION PAGE -->
+<div id="questionPage" class="page">
+    <div class="hearts">
+        <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+        <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+        <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+        <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>     
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>     
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span> 
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>     
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span> 
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>     
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+
+    </div>
+
+    <div class="content-box">
+        <div id="questionText"></div>
+        <div class="next-btn" onclick="showAnswer()">Next →</div>
+    </div>
+</div>
+
+<!-- ❤️ ANSWER PAGE -->
+<div id="answerPage" class="page">
+    <div class="hearts">
+        <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+        <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+        <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>     
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>     
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span> 
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>     
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span> 
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>     
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    </div>
+
+    <div class="content-box">
+
+        <div id="answerText"></div>
+        <div class="next-btn" onclick="goTo('mapPage')">Back to the map</div>
+    </div>
+</div>
+
+<script>
+const data = [
+    {
+        q: "Do you remember what happened here?",
+        a: `<b>Izmir airport</b><br>This is where our story quietly began.<br> We met each other here for the first time.`
+    },
+    {
+        q: "Do you remember this place?",
+        a: `<b>Çeşme</b><br>This is where we kissed for the first time.<br>I couldn’t get enough of that feeling —<br>it was so beautiful that I wanted it again and again.`
+    },
+    {
+        q: "Do you remember what happened here?",
+        a: `<b>Batumi</b><br>This is where we became each other's first.<br>Everything was gentle, romantic, and exactly the way I had dreamed.<br>This is where we trusted each other with the most intimate part of ourselves.`
+    },
+    {
+        q: "Do you remember what happened here?",
+        a: `<b>Sochi</b><br>You came here to visit my country — and me.<br>Despite all the problems, fears.`
+    },
+    {
+        q: "Do you remember what happened here?",
+        a: `<b>Chernomorsli</b><br>You came here to meet your second family and family bear.<br><br>And remember — you are always loved here,<br>always waited for,<br>and always happy to be heard from.`
+    },
+    {
+        q: "Do you remember this place?",
+        a: `<b>Arhiz</b><br>This is where we celebrated our first New Year together.<br>And when the clock struck midnight,<br>I wished for one thing only —<br>to be with you for the rest of my life.`
+    },
+    {
+        q: "Do you remember what was here?",
+        a: `<b>Moscow</b><br>We had our first train journey together.`
+    },
+    {
+        q: "Do you remember what happened here?",
+        a: `<b>Ankara</b><br>This is where I fought my fear for one reason only —<br>so I could come to visit you.`
+    },
+    {
+        q: "Do you know what is here?",
+        a: `<b>New Heaven</b><br>Someone I love lives here.<br>Someone my heart keeps choosing, every single day.`
+    },
+    {
+        q: "Do you know what is here?",
+        a: `<b>Tashkent</b><br>This is the place I dream of going to with you.`
+    },
+    {
+        q: "Do you remember this place?",
+        a: `<b>Istanbul Airport</b><br>This is the place that both unites us and pulls us apart.<br><br>
+    Here, we wait breathlessly for a landing, our hearts racing as we finally find each other in the crowd.<br><br>
+    And here, we also have to say goodbye, sending each other off to different countries, holding on just a second longer than we should.<br><br>
+    This is the place where every goodbye turns into waiting — waiting for the next meeting, the next arrival, the next moment when we can be together again.`
+    },
+
+    {
+        q: "Do you remember this place?",
+        a: `We may have never been there yet.<br>
+            But somewhere on this planet<br>
+            there will be a home<br>
+            where we and our family<br>
+            will live.`
+    }
+
+];
+
+let currentIndex = 0;
+
+/* 🔀 NAVIGATION */
+
+function goTo(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    if (id === 'mapPage') {
+        setTimeout(positionMarkers, 50);
+    }
+}
+
+function openQA(index) {
+    currentIndex = index;
+    document.getElementById('questionText').innerHTML = data[index].q;
+    goTo('questionPage');
+}
+
+function showAnswer() {
+    document.getElementById('answerText').innerHTML = data[currentIndex].a;
+    goTo('answerPage');
+}
+
+/* 🏃 RUNNING FUTURE MARKER */
+const future = document.getElementById('futureMarker');
+let moves = 0;
+
+future.addEventListener('mouseenter', () => {
+    if (moves < 4) {
+        future.style.top = Math.random() * 70 + "%";
+        future.style.left = Math.random() * 70 + "%";
+        moves++;
+    } else {
+        future.style.top = "50%";
+        future.style.left = "50%";
+        future.onclick = () => openQA(11);
+    }
+});
+
+/* 📍 POSITION MARKERS CORRECTLY */
+function positionMarkers() {
+    const img = document.querySelector('.map-container img');
+    const markers = document.querySelectorAll('.marker');
+
+    const rect = img.getBoundingClientRect();
+
+    markers.forEach(marker => {
+        if (!marker.dataset.x || !marker.dataset.y) return;
+
+        const x = parseFloat(marker.dataset.x);
+        const y = parseFloat(marker.dataset.y);
+
+        marker.style.left = (rect.width * x) + 'px';
+        marker.style.top  = (rect.height * y) + 'px';
+    });
+}
+
+window.addEventListener('load', positionMarkers);
+window.addEventListener('resize', positionMarkers);
+
+const mapImg = document.querySelector('.map-container img');
+
+mapImg.addEventListener('load', () => {
+    positionMarkers();
+});
+
+
+</script>
+
+</body>
+</html>
